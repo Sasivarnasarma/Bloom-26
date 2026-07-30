@@ -13,6 +13,7 @@ import { VideoSection } from "./sections/Video/VideoSection";
 import { GallerySection } from "./sections/Gallery/GallerySection";
 import { LegacySection } from "./sections/Legacy/LegacySection";
 import { PartnersSection } from "./sections/Partners/PartnersSection";
+import { CollaborationSection } from "./sections/Collaboration/CollaborationSection";
 import { TeamSection } from "./sections/Team/TeamSection";
 import { FAQSection } from "./sections/FAQ/FAQSection";
 import { ContactSection } from "./sections/Contact/ContactSection";
@@ -39,6 +40,7 @@ export default function App() {
         <LegacySection />
         <PartnersSection />
         <TeamSection />
+        <CollaborationSection />
         <FAQSection />
         <ContactSection />
       </main>
