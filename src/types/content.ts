@@ -92,3 +92,17 @@ export interface LegacyProject {
   coverImage: string;
   stats: LegacyStat[];
 }
+
+export interface ActivityItem {
+  id: string;
+  title: string;
+  period: string;
+  description: string;
+  coverImage: string;
+  stats: LegacyStat[];
+}
+
+export interface CollaborationTimelineNode {
+  title: string;
+  description: string;
+}

@@ -262,3 +262,7 @@ img {
 #partners {
   --section-from: rgba(255, 246, 216, 0.45);
 }
+
+#collaboration {
+  --section-from: rgba(255, 246, 216, 0.85);
+}

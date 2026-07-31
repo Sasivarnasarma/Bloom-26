@@ -49,7 +49,7 @@ export const navigation: NavItem[] = [
   { label: "Fundraising", href: "#fundraising" },
   { label: "Gallery", href: "#gallery" },
   { label: "Our Legacy", href: "#legacy" },
-  { label: "Partners", href: "#partners" },
+  { label: "Our Collaboration", href: "#collaboration" },
   { label: "Team", href: "#team" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
@@ -65,4 +65,9 @@ export const donorCta: CtaLink = {
 export const partnerCta: CtaLink = {
   label: "Become a Partner",
   message: "Hello, I'm interested in becoming a partner for Bloom '26.",
+};
+
+export const collaborationCta: CtaLink = {
+  label: "Support Bloom",
+  message: "Hello, I'm interested in supporting the official collaboration between Bloom '26 and the Rotaract Club.",
 };
