@@ -1,5 +1,5 @@
 export function scrollToSection(href: string) {
-  const element = document.querySelector(href.toLowerCase());
+  const element = document.querySelector(href.toLowerCase()) as HTMLElement | null;
 
   if (element) {
     if ((window as any).lenis) {

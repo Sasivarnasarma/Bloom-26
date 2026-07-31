@@ -23,12 +23,20 @@ export function useLenis() {
     // Handle hash navigation on initial load (case-insensitive)
     if (window.location.hash) {
       const hash = window.location.hash.toLowerCase();
-      setTimeout(() => {
-        const target = document.querySelector(hash);
+      
+      const scrollOnLoad = () => {
+        const target = document.querySelector(hash) as HTMLElement | null;
         if (target) {
-          lenis.scrollTo(target, { immediate: true });
+          lenis.scrollTo(target, { offset: -80 }); // smooth scroll, with nav offset
         }
-      }, 100);
+      };
+
+      // Check if preloader is active. If so, wait for it to finish.
+      if (document.querySelector(".preloader-screen")) {
+        window.addEventListener("preloader-finished", scrollOnLoad, { once: true });
+      } else {
+        setTimeout(scrollOnLoad, 100);
+      }
     }
 
     return () => {

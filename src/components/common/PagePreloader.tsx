@@ -70,6 +70,7 @@ export function PagePreloader() {
       window.setTimeout(() => {
         if (isMounted) {
           setIsVisible(false);
+          window.dispatchEvent(new CustomEvent("preloader-finished"));
         }
       }, 520);
     }
