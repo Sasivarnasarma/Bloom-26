@@ -14,6 +14,7 @@ export function Navigation() {
   const donorLink = buildWhatsAppLink(whatsappNumber, donorCta.message);
 
   function handleNavClick(href: string) {
+    window.history.pushState(null, "", href);
     setOpen(false);
     scrollToSection(href);
   }

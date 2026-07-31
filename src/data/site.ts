@@ -49,8 +49,8 @@ export const navigation: NavItem[] = [
   { label: "Fundraising", href: "#fundraising" },
   { label: "Gallery", href: "#gallery" },
   { label: "Our Legacy", href: "#legacy" },
-  { label: "Our Collaboration", href: "#collaboration" },
   { label: "Team", href: "#team" },
+  { label: "Our Collaboration", href: "#collaboration" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
