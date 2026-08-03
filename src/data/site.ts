@@ -45,12 +45,12 @@ export const seo = {
 export const navigation: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Our Collaboration", href: "#collaboration" },
   { label: "Why Bloom", href: "#why-bloom" },
   { label: "Fundraising", href: "#fundraising" },
   { label: "Gallery", href: "#gallery" },
   { label: "Our Legacy", href: "#legacy" },
   { label: "Team", href: "#team" },
-  { label: "Our Collaboration", href: "#collaboration" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -69,5 +69,6 @@ export const partnerCta: CtaLink = {
 
 export const collaborationCta: CtaLink = {
   label: "Support Bloom",
-  message: "Hello, I'm interested in supporting the official collaboration between Bloom '26 and the Rotaract Club.",
+  message:
+    "Hello, I'm interested in supporting the official collaboration between Bloom '26, AIESEC in Colombo North, and Rotaract Club of Colombo Mid Town.",
 };

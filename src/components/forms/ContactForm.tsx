@@ -52,7 +52,7 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  
+
   const {
     register,
     handleSubmit,
@@ -84,7 +84,7 @@ export function ContactForm() {
         const errorResult = await response.json();
         setSubmitError(errorResult.error || "Failed to submit. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setSubmitError("Failed to submit. Please check your internet connection.");
     } finally {
       setIsSubmitting(false);
@@ -92,10 +92,7 @@ export function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="rounded-4xl bg-white p-6 shadow-xl sm:p-8"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} className="rounded-4xl bg-white p-6 shadow-xl sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((field) => (
           <label key={field.name} className="block">
@@ -143,9 +140,7 @@ export function ContactForm() {
           </p>
         ) : null}
         {submitError ? (
-          <p className="max-w-md text-sm font-bold leading-6 text-bloom-clay">
-            {submitError}
-          </p>
+          <p className="max-w-md text-sm font-bold leading-6 text-bloom-clay">{submitError}</p>
         ) : null}
       </div>
     </form>

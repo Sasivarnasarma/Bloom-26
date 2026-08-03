@@ -34,7 +34,7 @@ export function Seo() {
       <meta name="description" content={seo.description} />
       <meta name="keywords" content={seo.keywords.join(", ")} />
       <meta name="robots" content="index, follow" />
-      
+
       {/* Canonical Link */}
       <link rel="canonical" href={siteInfo.baseUrl} />
 

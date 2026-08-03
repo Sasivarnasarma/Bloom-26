@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { legacyIntro, legacyProjects } from "../../data/legacy";
+import {
+  aiesecLegacyIntro,
+  rotaractLegacyIntro,
+  aiesecLegacyProjects,
+  rotaractLegacyProjects,
+} from "../../data/legacy";
 import { galleryItems } from "../../data/gallery";
 import { Section, SectionIntro } from "../../components/common/Section";
 import { Reveal } from "../../components/animations/Reveal";
@@ -53,63 +58,132 @@ export function LegacySection() {
 
   return (
     <Section id="legacy" className="bg-bloom-cream/45">
-      <SectionIntro intro={legacyIntro} align="center" />
+      {/* AIESEC Subsection */}
+      <div className="mb-24">
+        <SectionIntro intro={aiesecLegacyIntro} align="center" />
 
-      {/* Grid of 3 legacy cards */}
-      <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {legacyProjects.map((project, index) => (
-          <Reveal key={project.id} delay={index * 0.1}>
-            <div className="flex h-full flex-col overflow-hidden rounded-[2.5rem] bg-white border border-bloom-ink/5 shadow-[0_12px_45px_rgba(25,33,31,0.06)] hover:-translate-y-1.5 transition duration-300">
-              {/* Cover Image (Clickable) */}
-              <button
-                type="button"
-                onClick={() => handleOpenGallery(project.id)}
-                className="relative block w-full p-0 border-none aspect-video overflow-hidden bg-bloom-cream focus:outline-none focus:ring-4 focus:ring-bloom-gold/45"
-              >
-                <ImageWithPlaceholder
-                  src={project.coverImage}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                />
-                <span className="absolute left-6 top-6 rounded-full bg-bloom-ink px-4 py-1.5 text-xs font-black uppercase tracking-wider text-bloom-gold">
-                  {project.period}
-                </span>
-              </button>
-
-              {/* Content Body */}
-              <div className="flex grow flex-col p-8">
-                <h3 className="font-display text-3xl font-black text-bloom-ink">{project.title}</h3>
-                <p className="mt-3 grow text-base leading-7 text-bloom-ink/70">
-                  {project.longDescription}
-                </p>
-
-                {/* Stats / Impact Metrics */}
-                <div className="mt-6 grid grid-cols-3 gap-2 border-t border-bloom-ink/5 pt-6 text-center">
-                  {project.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <p className="font-display text-xl font-black text-bloom-gold sm:text-2xl">
-                        {stat.value}
-                      </p>
-                      <p className="mt-1 text-xs font-bold uppercase tracking-wider text-bloom-ink/54">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* View Gallery Button */}
+        {/* Grid of 3 AIESEC legacy cards */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {aiesecLegacyProjects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 0.1}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[2.5rem] bg-white border border-bloom-ink/5 shadow-[0_12px_45px_rgba(25,33,31,0.06)] hover:-translate-y-1.5 transition duration-300">
+                {/* Cover Image (Clickable) */}
                 <button
                   type="button"
                   onClick={() => handleOpenGallery(project.id)}
-                  className="mt-8 w-full rounded-full border border-bloom-gold bg-bloom-gold py-3.5 text-center text-sm font-black text-bloom-ink shadow-[0_12px_32px_rgba(255,210,31,0.22)] hover:bg-bloom-ink hover:text-white transition duration-200"
+                  className="relative block w-full p-0 border-none aspect-video overflow-hidden bg-bloom-cream focus:outline-none focus:ring-4 focus:ring-bloom-gold/45"
                 >
-                  View Project Gallery
+                  <ImageWithPlaceholder
+                    src={project.coverImage}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  />
+                  <span className="absolute left-6 top-6 rounded-full bg-bloom-ink px-4 py-1.5 text-xs font-black uppercase tracking-wider text-bloom-gold">
+                    {project.period}
+                  </span>
                 </button>
+
+                {/* Content Body */}
+                <div className="flex grow flex-col p-8">
+                  <h3 className="font-display text-3xl font-black text-bloom-ink">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 grow text-base leading-7 text-bloom-ink/70">
+                    {project.longDescription}
+                  </p>
+
+                  {/* Stats / Impact Metrics */}
+                  <div className="mt-6 grid grid-cols-3 gap-2 border-t border-bloom-ink/5 pt-6 text-center">
+                    {project.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <p className="font-display text-xl font-black text-bloom-gold sm:text-2xl">
+                          {stat.value}
+                        </p>
+                        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-bloom-ink/54">
+                          {stat.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* View Gallery Button */}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenGallery(project.id)}
+                    className="mt-8 w-full rounded-full border border-bloom-gold bg-bloom-gold py-3.5 text-center text-sm font-black text-bloom-ink shadow-[0_12px_32px_rgba(255,210,31,0.22)] hover:bg-bloom-ink hover:text-white transition duration-200"
+                  >
+                    View Project Gallery
+                  </button>
+                </div>
               </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      {/* Rotaract Subsection */}
+      <div>
+        <SectionIntro intro={rotaractLegacyIntro} align="center" />
+
+        {/* Grid of 2 Rotaract legacy cards */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-5xl mx-auto">
+          {rotaractLegacyProjects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 0.1}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[2.5rem] bg-white border border-bloom-ink/5 shadow-[0_12px_45px_rgba(25,33,31,0.06)] hover:-translate-y-1.5 transition duration-300">
+                {/* Cover Image (Clickable) */}
+                <button
+                  type="button"
+                  onClick={() => handleOpenGallery(project.id)}
+                  className="relative block w-full p-0 border-none aspect-video overflow-hidden bg-bloom-cream focus:outline-none focus:ring-4 focus:ring-bloom-gold/45"
+                >
+                  <ImageWithPlaceholder
+                    src={project.coverImage}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  />
+                  <span className="absolute left-6 top-6 rounded-full bg-bloom-ink px-4 py-1.5 text-xs font-black uppercase tracking-wider text-bloom-gold">
+                    {project.period}
+                  </span>
+                </button>
+
+                {/* Content Body */}
+                <div className="flex grow flex-col p-8">
+                  <h3 className="font-display text-3xl font-black text-bloom-ink">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 grow text-base leading-7 text-bloom-ink/70">
+                    {project.longDescription}
+                  </p>
+
+                  {/* Stats / Impact Metrics */}
+                  <div className="mt-6 grid grid-cols-3 gap-2 border-t border-bloom-ink/5 pt-6 text-center">
+                    {project.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <p className="font-display text-xl font-black text-bloom-gold sm:text-2xl">
+                          {stat.value}
+                        </p>
+                        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-bloom-ink/54">
+                          {stat.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* View Gallery Button */}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenGallery(project.id)}
+                    className="mt-8 w-full rounded-full border border-bloom-gold bg-bloom-gold py-3.5 text-center text-sm font-black text-bloom-ink shadow-[0_12px_32px_rgba(255,210,31,0.22)] hover:bg-bloom-ink hover:text-white transition duration-200"
+                  >
+                    View Project Gallery
+                  </button>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       {/* Legacy Project Interactive Lightbox Modal */}

@@ -32,6 +32,7 @@ export default function App() {
       <main>
         <HeroSection />
         <AboutSection />
+        <CollaborationSection />
         <WhyProjectSection />
         <CountdownSection />
         <FundraisingSection />
@@ -40,7 +41,6 @@ export default function App() {
         <LegacySection />
         <PartnersSection />
         <TeamSection />
-        <CollaborationSection />
         <FAQSection />
         <ContactSection />
       </main>

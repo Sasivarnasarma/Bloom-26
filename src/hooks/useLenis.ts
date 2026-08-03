@@ -9,7 +9,7 @@ export function useLenis() {
     });
 
     // Expose for manual scrolling from navigation
-    (window as any).lenis = lenis;
+    (window as unknown as { lenis: Lenis }).lenis = lenis;
 
     let frame = 0;
 
@@ -23,7 +23,7 @@ export function useLenis() {
     // Handle hash navigation on initial load (case-insensitive)
     if (window.location.hash) {
       const hash = window.location.hash.toLowerCase();
-      
+
       const scrollOnLoad = () => {
         const target = document.querySelector(hash) as HTMLElement | null;
         if (target) {

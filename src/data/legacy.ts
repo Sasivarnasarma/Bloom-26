@@ -1,13 +1,20 @@
 import type { LegacyProject, SectionIntro } from "../types/content";
 
-export const legacyIntro: SectionIntro = {
-  label: "Other Initiatives",
+export const aiesecLegacyIntro: SectionIntro = {
+  label: "Other Initiatives from AIESEC in University of Kelaniya",
   heading: "Our Other Legacy of Impact",
   description:
     "Explore some of the other successful social, corporate, and environmental campaigns organized by AIESEC in University of Kelaniya.",
 };
 
-export const legacyProjects: LegacyProject[] = [
+export const rotaractLegacyIntro: SectionIntro = {
+  label: "Other Initiatives from Rotaract Club of Colombo Mid Town",
+  heading: "Rotaract Mid Town Impact",
+  description:
+    "Explore some of the key community service and cultural youth projects led by Rotaract Club of Colombo Mid Town.",
+};
+
+export const aiesecLegacyProjects: LegacyProject[] = [
   {
     id: "ceo-3",
     title: "CEO 3.0",
@@ -51,6 +58,37 @@ export const legacyProjects: LegacyProject[] = [
       { label: "CV Reviews Done", value: "180+" },
       { label: "Mock Interviews", value: "65+" },
       { label: "Corporate Coaches", value: "8" },
+    ],
+  },
+];
+
+export const rotaractLegacyProjects: LegacyProject[] = [
+  {
+    id: "chammak-challo",
+    title: "Chammak Challo",
+    period: "Mid 2025",
+    description: "A cultural youth development and engagement program.",
+    longDescription:
+      "A cultural youth development and engagement program showcasing talent and bringing communities together to celebrate and support social causes.",
+    coverImage: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.56.jpeg",
+    stats: [
+      { label: "Participants", value: "200+" },
+      { label: "Performances", value: "15+" },
+      { label: "Hours", value: "48+" },
+    ],
+  },
+  {
+    id: "hopper-night",
+    title: "Hopper Night",
+    period: "Late 2024",
+    description: "An engaging community service and fundraising event bringing people together.",
+    longDescription:
+      "An engaging community service and fundraising event bringing people together to experience local culture and raise critical funds for welfare projects.",
+    coverImage: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 19.07.26.jpeg",
+    stats: [
+      { label: "Attendees", value: "150+" },
+      { label: "Funds Raised", value: "LKR 50K+" },
+      { label: "Volunteers", value: "20+" },
     ],
   },
 ];

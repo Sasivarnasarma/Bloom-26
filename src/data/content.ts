@@ -7,8 +7,7 @@ export const hero = {
   kicker: "Together, we can bloom hope through better healthcare.",
   description:
     "A student-led CSR initiative supporting Galaha Divisional Hospital through essential medical equipment, healthcare supplies, and infrastructure improvements.",
-  image:
-    "images/hero.jpg",
+  image: "images/hero.jpg",
   imageAlt: "Healthcare professional holding hands with a patient",
 };
 

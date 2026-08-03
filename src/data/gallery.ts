@@ -407,4 +407,77 @@ export const galleryItems: GalleryItem[] = [
     alt: "Group photo of environmental volunteers on the beach",
     project: "wavez-25",
   },
+  // --- Chammak Challo ---
+  {
+    id: "chammak-challo-1",
+    image: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.56.jpeg",
+    thumbnail: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.56.jpeg",
+    alt: "Chammak Challo Activity Photo 1",
+    project: "chammak-challo",
+  },
+  {
+    id: "chammak-challo-2",
+    image: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.57.jpeg",
+    thumbnail: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.57.jpeg",
+    alt: "Chammak Challo Activity Photo 2",
+    project: "chammak-challo",
+  },
+  {
+    id: "chammak-challo-3",
+    image: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.58.jpeg",
+    thumbnail: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07.58.jpeg",
+    alt: "Chammak Challo Activity Photo 3",
+    project: "chammak-challo",
+  },
+  {
+    id: "chammak-challo-4",
+    image: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07a.58.jpeg",
+    thumbnail: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.07a.58.jpeg",
+    alt: "Chammak Challo Activity Photo 4",
+    project: "chammak-challo",
+  },
+  {
+    id: "chammak-challo-5",
+    image: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.s07.56.jpeg",
+    thumbnail: "/images/Rotaract_club/Chammak challo/WhatsApp Image 2026-07-30 at 19.s07.56.jpeg",
+    alt: "Chammak Challo Activity Photo 5",
+    project: "chammak-challo",
+  },
+
+  // --- Hopper Night ---
+  {
+    id: "hopper-night-1",
+    image: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 19.07.26.jpeg",
+    thumbnail: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 19.07.26.jpeg",
+    alt: "Hopper Night Activity Photo 1",
+    project: "hopper-night",
+  },
+  {
+    id: "hopper-night-2",
+    image: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 1s9.07.28.jpeg",
+    thumbnail: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 1s9.07.28.jpeg",
+    alt: "Hopper Night Activity Photo 2",
+    project: "hopper-night",
+  },
+  {
+    id: "hopper-night-3",
+    image: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 9.07.26.jpeg",
+    thumbnail: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2026-07-30 at 9.07.26.jpeg",
+    alt: "Hopper Night Activity Photo 3",
+    project: "hopper-night",
+  },
+  {
+    id: "hopper-night-4",
+    image: "/images/Rotaract_club/Hopper Night/WhatsApp Image 20s26-07-30 at 19.07.27.jpeg",
+    thumbnail: "/images/Rotaract_club/Hopper Night/WhatsApp Image 20s26-07-30 at 19.07.27.jpeg",
+    alt: "Hopper Night Activity Photo 4",
+    project: "hopper-night",
+  },
+  {
+    id: "hopper-night-5",
+    image: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2s026-07-30 at 19.07.27.jpeg",
+    thumbnail: "/images/Rotaract_club/Hopper Night/WhatsApp Image 2s026-07-30 at 19.07.27.jpeg",
+    alt: "Hopper Night Activity Photo 5",
+    project: "hopper-night",
+  },
 ];
