@@ -8,7 +8,10 @@ export function scrollToSection(href: string) {
     if (lenis) {
       lenis.scrollTo(element, { offset: -80 }); // Offset for navigation bar
     } else {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      element.scrollIntoView({ behavior, block: "start" });
     }
   }
 }

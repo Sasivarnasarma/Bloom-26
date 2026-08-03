@@ -82,9 +82,9 @@ export function VideoEmbed({ video }: VideoEmbedProps) {
     if (!player) return;
 
     if (isPlaying) {
-      player.pause();
+      void player.pause().catch(() => setIsPlaying(true));
     } else {
-      player.play();
+      void player.play().catch(() => setIsPlaying(false));
     }
   };
 
@@ -93,27 +93,29 @@ export function VideoEmbed({ video }: VideoEmbedProps) {
     if (!player) return;
 
     if (isMuted) {
-      player.setVolume(1).then(() => {
-        setIsMuted(false);
-      });
+      void player
+        .setVolume(1)
+        .then(() => setIsMuted(false))
+        .catch(() => setIsMuted(true));
     } else {
-      player.setVolume(0).then(() => {
-        setIsMuted(true);
-      });
+      void player
+        .setVolume(0)
+        .then(() => setIsMuted(true))
+        .catch(() => setIsMuted(false));
     }
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = parseFloat(e.target.value);
     setCurrentTime(time);
-    playerRef.current?.setCurrentTime(time);
+    void playerRef.current?.setCurrentTime(time).catch(() => {});
   };
 
   const handleFullscreenToggle = () => {
     const container = containerRef.current;
     if (!container) return;
 
-    if (!document.fullscreenElement) {
+    if (!document.fullscreenElement && container.requestFullscreen) {
       container
         .requestFullscreen()
         .then(() => {
@@ -122,10 +124,11 @@ export function VideoEmbed({ video }: VideoEmbedProps) {
         .catch((err) => {
           console.error("Fullscreen error:", err);
         });
-    } else {
-      document.exitFullscreen().then(() => {
-        setIsFullscreen(false);
-      });
+    } else if (document.fullscreenElement) {
+      void document
+        .exitFullscreen()
+        .then(() => setIsFullscreen(false))
+        .catch(() => setIsFullscreen(Boolean(document.fullscreenElement)));
     }
   };
 
@@ -245,6 +248,7 @@ export function VideoEmbed({ video }: VideoEmbedProps) {
             max={duration || 100}
             value={currentTime}
             onChange={handleSeek}
+            aria-label="Video playback position"
             className="w-full accent-bloom-gold h-1 bg-white/20 rounded-lg appearance-none cursor-pointer"
           />
           <span className="font-display text-xs font-bold text-white/90">

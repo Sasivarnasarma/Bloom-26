@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { HeartPulse } from "lucide-react";
 import { hero } from "../../data/content";
-import { galleryItems } from "../../data/gallery";
-import { teamMembers } from "../../data/team";
-import { featuredVideos } from "../../data/video";
+
+const criticalImageSources = [
+  hero.image,
+  "/logos/bloom/horizontal/yellow.png",
+  "/logos/bloom/vertical/yellow.png",
+];
 
 function preloadImage(src: string) {
   return new Promise<void>((resolve) => {
@@ -35,21 +38,6 @@ export function PagePreloader() {
   const [isVisible, setIsVisible] = useState(true);
   const [isLeaving, setIsLeaving] = useState(false);
 
-  const imageSources = useMemo(
-    () =>
-      Array.from(
-        new Set([
-          hero.image,
-          "/logos/bloom/horizontal/yellow.png",
-          "/logos/bloom/vertical/yellow.png",
-          ...galleryItems.map((item) => item.image),
-          ...teamMembers.map((member) => member.photo),
-          ...featuredVideos.map((video) => video.thumbnail),
-        ]),
-      ),
-    [],
-  );
-
   useEffect(() => {
     let isMounted = true;
 
@@ -58,7 +46,7 @@ export function PagePreloader() {
       const assetLoad = Promise.all([
         waitForWindowLoad(),
         fontsReady,
-        Promise.all(imageSources.map(preloadImage)),
+        Promise.all(criticalImageSources.map(preloadImage)),
         wait(900),
       ]);
 
@@ -80,7 +68,7 @@ export function PagePreloader() {
     return () => {
       isMounted = false;
     };
-  }, [imageSources]);
+  }, []);
 
   if (!isVisible) {
     return null;
@@ -115,6 +103,7 @@ export function PagePreloader() {
         <img
           src="/logos/bloom/vertical/yellow.png"
           alt="Bloom '26"
+          decoding="async"
           className="h-20 w-auto object-contain my-3"
         />
         <p className="text-sm font-bold uppercase tracking-[0.28em] text-bloom-ink/54">

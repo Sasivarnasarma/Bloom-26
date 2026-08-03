@@ -47,7 +47,6 @@ bloom-26/
 │   └── images/            # Square cropped team photos and campaign media
 │
 ├── src/
-│   ├── assets/            # Fonts, stylesheets, and local icons
 │   ├── components/        # Reusable UI components
 │   │   ├── common/        # Shared components (Button, Section container, Vimeo player)
 │   │   ├── navigation/    # Header sticky navigation bar
@@ -78,11 +77,13 @@ bloom-26/
 
 To maintain code cleanliness, **never hardcode text inside React components**. To change content, edit the corresponding file in `src/data/`:
 
-- **Change Beneficiary Hospital Target:** Open [src/data/faq.ts](file:///d:/JS/Bloom/src/data/faq.ts) and modify the answer values.
-- **Update Team Member Profiles:** Open [src/data/team.ts](file:///d:/JS/Bloom/src/data/team.ts). Append or remove team objects containing square headshot image names from `public/images/team/`, emails, and LinkedIn handles.
-- **Modify Fundraising Progress:** Open [src/data/content.ts](file:///d:/JS/Bloom/src/data/content.ts#L65) and update the `raised` amount or the `goal` threshold. The animated bar and percentage count-ups will automatically adjust.
-- **Change Countdown Date:** Open [src/data/content.ts](file:///d:/JS/Bloom/src/data/content.ts#L62) and update the `eventDate` ISO string.
-- **Change Campaign Contacts:** Open [src/data/contact.ts](file:///d:/JS/Bloom/src/data/contact.ts) to update the global campaign phone, email, and Google Map locations.
+- **Change Beneficiary Hospital Target:** Open [`src/data/faq.ts`](src/data/faq.ts) and modify the answer values.
+- **Update Team Member Profiles:** Open [`src/data/team.ts`](src/data/team.ts). Append or remove team objects containing square headshot image names from `public/images/team/`, emails, and LinkedIn handles.
+- **Modify Fundraising Progress:** Open [`src/data/content.ts`](src/data/content.ts) and update the `raised` amount or the `goal` threshold. The animated bar and percentage count-ups will automatically adjust.
+- **Change Countdown Date:** Open [`src/data/content.ts`](src/data/content.ts) and update the `eventDate` ISO string.
+- **Change Campaign Contacts:** Open [`src/data/contact.ts`](src/data/contact.ts) to update the global campaign phone, email, and Google Map locations.
+
+The contact form uses the production Formspree endpoint by default. To override it for another environment, copy `.env.example` to `.env.local` and set `VITE_FORMSPREE_ENDPOINT`.
 
 ---
 
@@ -127,6 +128,9 @@ To run code quality checking and automatic formatting:
 ```bash
 # Run ESLint validation checks
 pnpm lint
+
+# Validate content IDs and local asset references
+pnpm check:content
 
 # Format codebase using Prettier config
 pnpm format

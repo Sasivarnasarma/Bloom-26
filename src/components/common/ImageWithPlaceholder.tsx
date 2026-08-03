@@ -25,6 +25,7 @@ export function ImageWithPlaceholder({
       <img
         src={src}
         alt={alt}
+        decoding="async"
         onLoad={() => setIsLoaded(true)}
         className={cn(
           "transition-opacity duration-500 ease-in-out",

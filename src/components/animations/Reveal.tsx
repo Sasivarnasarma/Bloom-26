@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../utils/cn";
 
 interface RevealProps extends PropsWithChildren {
@@ -9,6 +9,7 @@ interface RevealProps extends PropsWithChildren {
 }
 
 export function Reveal({ children, className, delay = 0, direction = "up" }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion();
   const variants = {
     up: { opacity: 0, y: 32 },
     left: { opacity: 0, x: -32 },
@@ -19,10 +20,14 @@ export function Reveal({ children, className, delay = 0, direction = "up" }: Rev
   return (
     <motion.div
       className={cn(className)}
-      initial={variants[direction]}
+      initial={shouldReduceMotion ? false : variants[direction]}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.7, delay, ease: "easeOut" }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.7,
+        delay: shouldReduceMotion ? 0 : delay,
+        ease: "easeOut",
+      }}
     >
       {children}
     </motion.div>

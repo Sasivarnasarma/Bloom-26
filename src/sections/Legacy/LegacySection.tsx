@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   aiesecLegacyIntro,
@@ -11,10 +11,12 @@ import { Section, SectionIntro } from "../../components/common/Section";
 import { Reveal } from "../../components/animations/Reveal";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { ImageWithPlaceholder } from "../../components/common/ImageWithPlaceholder";
+import { useModalDialog } from "../../hooks/useModalDialog";
 
 export function LegacySection() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // Filter gallery items by active project
   const projectImages = activeProject
@@ -26,9 +28,11 @@ export function LegacySection() {
     setCurrentImageIndex(0);
   };
 
-  const handleCloseGallery = () => {
+  const handleCloseGallery = useCallback(() => {
     setActiveProject(null);
-  };
+  }, []);
+
+  useModalDialog(Boolean(activeProject), dialogRef, handleCloseGallery);
 
   const handleNextImage = useCallback(() => {
     if (projectImages.length === 0) return;
@@ -49,7 +53,6 @@ export function LegacySection() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") handleNextImage();
       if (e.key === "ArrowLeft") handlePrevImage();
-      if (e.key === "Escape") handleCloseGallery();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -190,9 +193,12 @@ export function LegacySection() {
       {activeProject && projectImages.length > 0
         ? createPortal(
             <div
+              ref={dialogRef}
               className="fixed inset-0 z-80 flex flex-col items-center justify-center bg-bloom-ink/92 p-4 backdrop-blur-md cursor-zoom-out"
               role="dialog"
               aria-modal="true"
+              aria-label="Project image gallery"
+              tabIndex={-1}
               onClick={handleCloseGallery}
             >
               {/* Close Button */}
@@ -215,6 +221,7 @@ export function LegacySection() {
                   <img
                     src={projectImages[currentImageIndex].image}
                     alt={projectImages[currentImageIndex].alt}
+                    decoding="async"
                     className="max-h-[72vh] max-w-full object-contain rounded-2xl"
                   />
 

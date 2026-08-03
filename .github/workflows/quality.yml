@@ -1,0 +1,97 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check code quality
+        id: lint
+        run: pnpm lint
+
+      - name: Check TypeScript
+        id: typecheck
+        run: pnpm typecheck
+
+      - name: Validate website content
+        id: content
+        run: pnpm check:content
+
+      - name: Build production website
+        id: build
+        run: pnpm build
+
+      - name: Publish quality summary
+        if: always()
+        env:
+          INSTALL_STATUS: ${{ steps.install.outcome }}
+          LINT_STATUS: ${{ steps.lint.outcome }}
+          TYPECHECK_STATUS: ${{ steps.typecheck.outcome }}
+          CONTENT_STATUS: ${{ steps.content.outcome }}
+          BUILD_STATUS: ${{ steps.build.outcome }}
+        run: |
+          status_badge() {
+            case "$1" in
+              success) echo "✅ Passed" ;;
+              failure) echo "❌ Failed" ;;
+              cancelled) echo "⏹️ Cancelled" ;;
+              skipped) echo "⏭️ Skipped" ;;
+              *) echo "⚪ $1" ;;
+            esac
+          }
+
+          if [ "$INSTALL_STATUS" = "success" ] && \
+             [ "$LINT_STATUS" = "success" ] && \
+             [ "$TYPECHECK_STATUS" = "success" ] && \
+             [ "$CONTENT_STATUS" = "success" ] && \
+             [ "$BUILD_STATUS" = "success" ]; then
+            OVERALL_STATUS="✅ All quality checks passed"
+          else
+            OVERALL_STATUS="❌ One or more quality checks need attention"
+          fi
+
+          {
+            echo "# 🌼 Bloom '26 Quality Report"
+            echo
+            echo "> $OVERALL_STATUS"
+            echo
+            echo "| Check | Status |"
+            echo "|:--|:--:|"
+            echo "| 📦 Install dependencies | $(status_badge "$INSTALL_STATUS") |"
+            echo "| 🧹 ESLint | $(status_badge "$LINT_STATUS") |"
+            echo "| 🔷 TypeScript | $(status_badge "$TYPECHECK_STATUS") |"
+            echo "| 🖼️ Content and assets | $(status_badge "$CONTENT_STATUS") |"
+            echo "| 🏗️ Production build | $(status_badge "$BUILD_STATUS") |"
+            echo
+            echo "---"
+            echo
+            echo "**Branch:** \`${GITHUB_REF_NAME}\`  "
+            echo "**Commit:** \`${GITHUB_SHA:0:7}\`  "
+            echo "**Triggered by:** ${GITHUB_ACTOR}"
+          } >> "$GITHUB_STEP_SUMMARY"

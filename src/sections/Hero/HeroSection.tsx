@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { HandHeart, Handshake } from "lucide-react";
 import { partnerCta, donorCta, whatsappNumber } from "../../data/site";
 import { hero } from "../../data/content";
@@ -6,6 +6,7 @@ import { buildWhatsAppLink } from "../../utils/links";
 import { AnchorButton } from "../../components/common/Button";
 
 export function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
   const donorLink = buildWhatsAppLink(whatsappNumber, donorCta.message);
   const partnerLink = buildWhatsAppLink(whatsappNumber, partnerCta.message);
 
@@ -14,6 +15,8 @@ export function HeroSection() {
       <img
         src={hero.image}
         alt={hero.imageAlt}
+        decoding="async"
+        fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(25,33,31,.88),rgba(25,33,31,.56),rgba(25,33,31,.18))]" />
@@ -21,44 +24,45 @@ export function HeroSection() {
 
       {/* Floating Particles */}
       <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
-        {Array.from({ length: 128 }).map((_, i) => {
-          const left = `${(i * 9 + 7) % 100}%`;
-          const size = (i % 3) * 2 + 3; // 3px, 5px, or 7px
-          const duration = (i % 4) * 6 + 12; // 12s to 30s
-          const delay = (i % 3) * 2; // 0s, 2s, or 4s
+        {!shouldReduceMotion &&
+          Array.from({ length: 128 }).map((_, i) => {
+            const left = `${(i * 9 + 7) % 100}%`;
+            const size = (i % 3) * 2 + 3; // 3px, 5px, or 7px
+            const duration = (i % 4) * 6 + 12; // 12s to 30s
+            const delay = (i % 3) * 2; // 0s, 2s, or 4s
 
-          return (
-            <motion.span
-              key={i}
-              className="absolute rounded-full bg-bloom-gold/30"
-              style={{
-                left,
-                bottom: "-20px",
-                width: size,
-                height: size,
-              }}
-              animate={{
-                y: [-1000, -100],
-                x: [0, i % 2 === 0 ? 30 : -30],
-                opacity: [0, 0.6, 0],
-              }}
-              transition={{
-                duration,
-                repeat: Infinity,
-                delay,
-                ease: "linear",
-              }}
-            />
-          );
-        })}
+            return (
+              <motion.span
+                key={i}
+                className="absolute rounded-full bg-bloom-gold/30"
+                style={{
+                  left,
+                  bottom: "-20px",
+                  width: size,
+                  height: size,
+                }}
+                animate={{
+                  y: [-1000, -100],
+                  x: [0, i % 2 === 0 ? 30 : -30],
+                  opacity: [0, 0.6, 0],
+                }}
+                transition={{
+                  duration,
+                  repeat: Infinity,
+                  delay,
+                  ease: "linear",
+                }}
+              />
+            );
+          })}
       </div>
 
       <div className="relative mx-auto flex min-h-[84svh] max-w-7xl items-end px-6 pb-16 pt-36 sm:px-10 lg:px-16 lg:pb-20">
         <motion.div
           className="max-w-4xl"
-          initial={{ opacity: 0, y: 36 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: "easeOut" }}
         >
           <p className="mb-5 inline-flex rounded-full border border-white/25 bg-white/12 px-4 py-2 text-sm font-black tracking-wide backdrop-blur">
             {hero.badge}

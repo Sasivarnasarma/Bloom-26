@@ -70,7 +70,14 @@ export function ProgressMeter({ raised, goal, currency }: ProgressMeterProps) {
           <span>Completion</span>
           <span ref={percentRef}>0%</span>
         </div>
-        <div className="h-4 overflow-hidden rounded-full bg-bloom-mint">
+        <div
+          className="h-4 overflow-hidden rounded-full bg-bloom-mint"
+          role="progressbar"
+          aria-label="Fundraising completion"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percentage}
+        >
           <motion.div
             className="h-full rounded-full bg-linear-to-r from-bloom-leaf via-bloom-gold to-bloom-amber"
             initial={{ width: 0 }}

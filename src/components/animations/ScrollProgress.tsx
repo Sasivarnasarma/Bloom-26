@@ -12,6 +12,7 @@ export function ScrollProgress() {
       return;
     }
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tween = gsap.fromTo(
       progressRef.current,
       { scaleX: 0 },
@@ -22,7 +23,7 @@ export function ScrollProgress() {
           trigger: document.documentElement,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.2,
+          scrub: reducedMotion ? true : 0.2,
         },
       },
     );
@@ -34,6 +35,10 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-70 h-1 origin-left bg-bloom-gold" ref={progressRef} />
+    <div
+      className="fixed inset-x-0 top-0 z-70 h-1 origin-left bg-bloom-gold"
+      ref={progressRef}
+      aria-hidden="true"
+    />
   );
 }

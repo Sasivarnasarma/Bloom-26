@@ -5,6 +5,9 @@ import { z } from "zod";
 import { contactInfo } from "../../data/contact";
 import { Button } from "../common/Button";
 
+const contactEndpoint =
+  import.meta.env.VITE_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xeebbjgw";
+
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your name."),
   email: z.string().email("Please enter a valid email address."),
@@ -68,7 +71,7 @@ export function ContactForm() {
     setSubmitted(false);
 
     try {
-      const response = await fetch("https://formspree.io/f/xeebbjgw", {
+      const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -81,8 +84,10 @@ export function ContactForm() {
         setSubmitted(true);
         reset();
       } else {
-        const errorResult = await response.json();
-        setSubmitError(errorResult.error || "Failed to submit. Please try again.");
+        const errorResult = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setSubmitError(errorResult?.error || "Failed to submit. Please try again.");
       }
     } catch {
       setSubmitError("Failed to submit. Please check your internet connection.");
@@ -135,12 +140,18 @@ export function ContactForm() {
           {isSubmitting ? "Sending..." : "Send Message"}
         </Button>
         {submitted ? (
-          <p className="max-w-md text-sm font-bold leading-6 text-bloom-leaf">
+          <p
+            className="max-w-md text-sm font-bold leading-6 text-bloom-leaf"
+            role="status"
+            aria-live="polite"
+          >
             {contactInfo.successMessage}
           </p>
         ) : null}
         {submitError ? (
-          <p className="max-w-md text-sm font-bold leading-6 text-bloom-clay">{submitError}</p>
+          <p className="max-w-md text-sm font-bold leading-6 text-bloom-clay" role="alert">
+            {submitError}
+          </p>
         ) : null}
       </div>
     </form>

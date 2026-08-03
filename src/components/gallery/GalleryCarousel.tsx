@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
@@ -6,13 +6,17 @@ import type { GalleryItem } from "../../types/content";
 import { Button } from "../common/Button";
 
 import { cn } from "../../utils/cn";
+import { useModalDialog } from "../../hooks/useModalDialog";
+import { useReducedMotion } from "framer-motion";
 
 interface GalleryCarouselProps {
   items: GalleryItem[];
 }
 
 export function GalleryCarousel({ items }: GalleryCarouselProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
@@ -20,6 +24,9 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
   const scrollTo = useCallback((index: number) => emblaApi?.scrollTo(index), [emblaApi]);
+  const closeLightbox = useCallback(() => setSelected(null), []);
+
+  useModalDialog(Boolean(selected), dialogRef, closeLightbox);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -41,14 +48,16 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
   }, [emblaApi, items]);
 
   useEffect(() => {
-    if (!emblaApi || selected) return;
+    if (!emblaApi || selected || shouldReduceMotion) return;
 
     const interval = window.setInterval(() => {
-      emblaApi.scrollNext();
+      if (document.visibilityState === "visible") {
+        emblaApi.scrollNext();
+      }
     }, 4200);
 
     return () => window.clearInterval(interval);
-  }, [emblaApi, selected]);
+  }, [emblaApi, selected, shouldReduceMotion]);
 
   return (
     <>
@@ -66,6 +75,7 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
                   src={item.thumbnail}
                   alt={item.alt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
@@ -128,16 +138,18 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
       {selected
         ? createPortal(
             <div
+              ref={dialogRef}
               className="fixed inset-0 z-80 flex flex-col items-center justify-center bg-bloom-ink/90 p-4 backdrop-blur-md cursor-zoom-out"
               role="dialog"
               aria-modal="true"
               aria-label="Image Lightbox"
-              onClick={() => setSelected(null)}
+              tabIndex={-1}
+              onClick={closeLightbox}
             >
               {/* Close Button */}
               <button
                 type="button"
-                onClick={() => setSelected(null)}
+                onClick={closeLightbox}
                 className="absolute right-6 top-6 z-10 grid size-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 transition duration-200"
                 aria-label="Close image"
               >
@@ -152,6 +164,7 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
                 <img
                   src={selected.image}
                   alt={selected.alt}
+                  decoding="async"
                   className="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-[0_24px_80px_rgba(0,0,0,0.5)]"
                 />
               </div>
