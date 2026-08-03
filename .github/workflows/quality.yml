@@ -41,7 +41,7 @@ jobs:
 
       - name: Validate website content
         id: content
-        run: pnpm check:content
+        run: pnpm contentcheck
 
       - name: Build production website
         id: build
