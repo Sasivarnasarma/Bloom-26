@@ -51,6 +51,7 @@ export interface GalleryItem {
 export interface Partner {
   name: string;
   logoText: string;
+  logoImage?: string;
   website?: string;
 }
 

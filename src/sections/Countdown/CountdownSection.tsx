@@ -3,8 +3,15 @@ import { countdown } from "../../data/content";
 import { CountdownCards } from "../../components/countdown/CountdownCards";
 import { Section } from "../../components/common/Section";
 import { Reveal } from "../../components/animations/Reveal";
+import { useCountdown } from "../../hooks/useCountdown";
 
 export function CountdownSection() {
+  const { isPast } = useCountdown(countdown.eventDate);
+
+  if (isPast) {
+    return null;
+  }
+
   const formattedDate = new Intl.DateTimeFormat("en-LK", {
     dateStyle: "full",
     timeZone: "Asia/Colombo",

@@ -58,7 +58,7 @@ export const whyBloom: SectionIntro & { points: ImpactPoint[] } = {
 export const countdown = {
   label: "Countdown",
   heading: "Bloom '26 begins in",
-  eventDate: "2026-08-25T09:00:00+05:30",
+  eventDate: "2026-09-05T11:00:00+05:30",
 };
 
 export const fundraising = {
@@ -69,7 +69,7 @@ export const fundraising = {
       "Every donation directly supports medical equipment, healthcare supplies, and infrastructure improvements for Galaha Divisional Hospital.",
   },
   goal: 1000000,
-  raised: 100000,
+  raised: 850000,
   currency: "LKR",
   description: "Together, we can make meaningful and lasting change.",
 };

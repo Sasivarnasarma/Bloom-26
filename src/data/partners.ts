@@ -17,7 +17,14 @@ export const partnerTiers: PartnerTier[] = [
   {
     title: "Title Partner",
     description: "Primary project partner recognition.",
-    partners: [{ name: "Partner Pending", logoText: "Title" }],
+    partners: [
+      {
+        name: "Vanni Hope",
+        logoText: "Vanni Hope",
+        logoImage: "/logos/partners/vanni-hope.png",
+        website: "https://vannihope.org",
+      },
+    ],
   },
   {
     title: "Sustainability Partners",

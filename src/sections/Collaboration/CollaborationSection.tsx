@@ -54,6 +54,35 @@ export function CollaborationSection() {
         </div>
       </Reveal>
 
+      {/* Title Partner Block */}
+      <Reveal className="mb-20">
+        <div id="title-partner-detail" className="max-w-2xl mx-auto text-center">
+          <div className="inline-block rounded-full bg-bloom-gold px-6 py-2 text-xs font-black uppercase tracking-widest text-bloom-ink mb-6 shadow-sm">
+            Official Title Partner
+          </div>
+          <a
+            href="https://vannihope.org"
+            target="_blank"
+            rel="noreferrer"
+            className="block overflow-hidden rounded-[2.5rem] bg-white p-8 sm:p-12 shadow-[0_18px_60px_rgba(25,33,31,0.06)] border border-bloom-ink/5 group hover:-translate-y-1 transition duration-300"
+          >
+            <div className="h-32 flex items-center justify-center mb-6">
+              <img
+                src="/logos/partners/vanni-hope.png"
+                alt="Vanni Hope Logo"
+                className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <p className="text-sm leading-6 text-bloom-ink/70">
+              Vanni Hope is a charity working to empower vulnerable and impoverished communities
+              across Sri Lanka. Since 2014, they have driven change through projects focused on
+              education, health, community development, sustainable livelihoods, and women’s
+              empowerment, encouraging self-sufficiency and long-term resilience.
+            </p>
+          </a>
+        </div>
+      </Reveal>
+
       {/* Impact Block */}
       <Reveal className="mb-20">
         <div className="text-center mb-10">
